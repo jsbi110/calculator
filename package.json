@@ -12,7 +12,8 @@
     "@capacitor/app": "^6.0.1",
     "@capacitor/browser": "^6.0.2",
     "@capacitor/core": "^6.1.2",
-    "@capacitor/preferences": "^6.0.2"
+    "@capacitor/preferences": "^6.0.2",
+    "eruda": "^3.4.1"
   },
   "devDependencies": {
     "@capacitor/cli": "^6.1.2"
