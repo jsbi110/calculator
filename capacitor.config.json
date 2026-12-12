@@ -1,0 +1,13 @@
+{
+  "appId": "com.jsbi110.calculator",
+  "appName": "계산기",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true,
+    "webContentsDebuggingEnabled": true
+  }
+}
