@@ -106,6 +106,7 @@ body {
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 .btn:active, .icon-btn:active, .mini-btn:active {
@@ -192,6 +193,7 @@ body {
   color: var(--text);
   font-size: 13px;
   font-weight: 600;
+  touch-action: manipulation;
 }
 
 .address-bar {
@@ -223,6 +225,7 @@ body {
   font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
+  touch-action: manipulation;
 }
 
 .pw-prompt {
