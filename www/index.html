@@ -110,6 +110,15 @@
       </div>
 
       <div class="form-group">
+        <label for="set-open-mode">사이트 열기 방식</label>
+        <select id="set-open-mode">
+          <option value="iframe">1. 앱 내부 탭 (iframe - 툴바/탭/DevTools 유지, 일부 포털 차단 가능)</option>
+          <option value="webview">2. 앱 전체 화면 이동 (메인 웹뷰 - 차단 없이 앱 안에서 열림)</option>
+          <option value="browser">3. 인앱 브라우저 창 (Capacitor Browser - 외부 탭 창으로 열림)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
         <label for="set-engine">검색 엔진</label>
         <select id="set-engine">
           <option value="Google">Google</option>
