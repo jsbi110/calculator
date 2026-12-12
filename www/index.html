@@ -14,36 +14,36 @@
       <input id="calc-display" type="text" class="calc-display" placeholder="수식 입력" autocomplete="off" />
 
       <div class="calc-grid">
-        <button class="btn" data-val="7">7</button>
-        <button class="btn" data-val="8">8</button>
-        <button class="btn" data-val="9">9</button>
-        <button class="btn op" data-val="/">÷</button>
+        <button type="button" class="btn" data-val="7">7</button>
+        <button type="button" class="btn" data-val="8">8</button>
+        <button type="button" class="btn" data-val="9">9</button>
+        <button type="button" class="btn op" data-val="/">÷</button>
 
-        <button class="btn" data-val="4">4</button>
-        <button class="btn" data-val="5">5</button>
-        <button class="btn" data-val="6">6</button>
-        <button class="btn op" data-val="*">×</button>
+        <button type="button" class="btn" data-val="4">4</button>
+        <button type="button" class="btn" data-val="5">5</button>
+        <button type="button" class="btn" data-val="6">6</button>
+        <button type="button" class="btn op" data-val="*">×</button>
 
-        <button class="btn" data-val="1">1</button>
-        <button class="btn" data-val="2">2</button>
-        <button class="btn" data-val="3">3</button>
-        <button class="btn op" data-val="-">-</button>
+        <button type="button" class="btn" data-val="1">1</button>
+        <button type="button" class="btn" data-val="2">2</button>
+        <button type="button" class="btn" data-val="3">3</button>
+        <button type="button" class="btn op" data-val="-">-</button>
 
-        <button class="btn" data-val="0">0</button>
-        <button class="btn" data-val=".">.</button>
-        <button id="btn-clear" class="btn danger">C</button>
-        <button class="btn op" data-val="+">+</button>
+        <button type="button" class="btn" data-val="0">0</button>
+        <button type="button" class="btn" data-val=".">.</button>
+        <button type="button" id="btn-clear" class="btn danger">C</button>
+        <button type="button" class="btn op" data-val="+">+</button>
       </div>
 
       <div class="calc-actions">
-        <button id="btn-backspace" class="btn">⌫</button>
-        <button id="btn-eval" class="btn primary grow">=</button>
+        <button type="button" id="btn-backspace" class="btn">⌫</button>
+        <button type="button" id="btn-eval" class="btn primary grow">=</button>
       </div>
 
       <div class="history-box">
         <div class="history-header">
           <span>계산 기록</span>
-          <button id="btn-clear-calc-hist" class="mini-btn">기록 삭제</button>
+          <button type="button" id="btn-clear-calc-hist" class="mini-btn">기록 삭제</button>
         </div>
         <ul id="calc-history-list" class="history-list"></ul>
       </div>
@@ -53,29 +53,29 @@
   <!-- 2. 브라우저 화면 (-5.1947 입력 시 전환) -->
   <section id="browser-screen" class="screen">
     <header class="top-bar">
-      <button id="btn-back" class="icon-btn" title="뒤로">←</button>
-      <button id="btn-forward" class="icon-btn" title="앞으로">→</button>
-      <button id="btn-reload" class="icon-btn" title="새로고침">↻</button>
-      <button id="btn-home" class="icon-btn" title="홈">⌂</button>
+      <button type="button" id="btn-back" class="icon-btn" title="뒤로">←</button>
+      <button type="button" id="btn-forward" class="icon-btn" title="앞으로">→</button>
+      <button type="button" id="btn-reload" class="icon-btn" title="새로고침">↻</button>
+      <button type="button" id="btn-home" class="icon-btn" title="홈">⌂</button>
       <input id="address-bar" type="text" class="address-bar" placeholder="검색어 또는 URL 입력" />
-      <button id="btn-go" class="icon-btn primary">이동</button>
+      <button type="button" id="btn-go" class="icon-btn primary">이동</button>
     </header>
 
     <div class="sub-toolbar">
-      <button id="btn-lock-calc" class="mini-btn">계산기 잠금</button>
-      <button id="btn-new-tab" class="mini-btn">+ 새 탭</button>
-      <button id="btn-source" class="mini-btn">소스 보기</button>
-      <button id="btn-devtools" class="mini-btn">DevTools</button>
-      <button id="btn-history" class="mini-btn">방문 기록</button>
-      <button id="btn-settings" class="mini-btn">설정</button>
+      <button type="button" id="btn-lock-calc" class="mini-btn">계산기 잠금</button>
+      <button type="button" id="btn-new-tab" class="mini-btn">+ 새 탭</button>
+      <button type="button" id="btn-source" class="mini-btn">소스 보기</button>
+      <button type="button" id="btn-devtools" class="mini-btn">DevTools</button>
+      <button type="button" id="btn-history" class="mini-btn">방문 기록</button>
+      <button type="button" id="btn-settings" class="mini-btn">설정</button>
     </div>
 
     <!-- 비밀번호 저장 프롬프트 -->
     <div id="pw-prompt-bar" class="pw-prompt hidden">
       <span id="pw-prompt-text">비밀번호를 저장하시겠습니까?</span>
       <div class="row-gap">
-        <button id="btn-pw-save" class="mini-btn primary">저장</button>
-        <button id="btn-pw-dismiss" class="mini-btn">안 함</button>
+        <button type="button" id="btn-pw-save" class="mini-btn primary">저장</button>
+        <button type="button" id="btn-pw-dismiss" class="mini-btn">안 함</button>
       </div>
     </div>
 
@@ -91,11 +91,11 @@
     <div class="modal-card">
       <div class="modal-header">
         <h2>방문 기록</h2>
-        <button id="btn-close-history" class="mini-btn">닫기</button>
+        <button type="button" id="btn-close-history" class="mini-btn">닫기</button>
       </div>
       <div class="row-gap mb-8">
         <input id="history-search" type="text" class="address-bar" placeholder="제목 또는 URL 검색..." />
-        <button id="btn-clear-history" class="mini-btn danger">전체 삭제</button>
+        <button type="button" id="btn-clear-history" class="mini-btn danger">전체 삭제</button>
       </div>
       <ul id="web-history-list" class="history-list tall"></ul>
     </div>
@@ -106,11 +106,11 @@
     <div class="modal-card">
       <div class="modal-header">
         <h2>계산기 설정</h2>
-        <button id="btn-close-settings" class="mini-btn">닫기</button>
+        <button type="button" id="btn-close-settings" class="mini-btn">닫기</button>
       </div>
 
       <div class="form-group">
-        <label>검색 엔진</label>
+        <label for="set-engine">검색 엔진</label>
         <select id="set-engine">
           <option value="Google">Google</option>
           <option value="DuckDuckGo">DuckDuckGo</option>
@@ -120,7 +120,7 @@
       </div>
 
       <div class="form-group">
-        <label>테마 모드</label>
+        <label for="set-theme">테마 모드</label>
         <select id="set-theme">
           <option value="dark">다크 모드</option>
           <option value="light">화이트 모드</option>
@@ -128,7 +128,7 @@
       </div>
 
       <div class="form-group">
-        <label>광고 / 트래커 차단 (도메인 + URL 패턴)</label>
+        <label for="set-adblock">광고 / 트래커 차단 (도메인 + URL 패턴)</label>
         <select id="set-adblock">
           <option value="true">최대 차단 켜짐</option>
           <option value="false">끄기</option>
@@ -136,7 +136,7 @@
       </div>
 
       <div class="form-group">
-        <label>비밀번호 저장 알림 및 자동 채우기</label>
+        <label for="set-pwsave">비밀번호 저장 알림 및 자동 채우기</label>
         <select id="set-pwsave">
           <option value="true">켜짐</option>
           <option value="false">끄기</option>
@@ -144,7 +144,7 @@
       </div>
 
       <div class="form-group">
-        <label>모바일 DevTools(Eruda) 자동 주입</label>
+        <label for="set-devtools">모바일 DevTools(Eruda) 자동 주입</label>
         <select id="set-devtools">
           <option value="true">켜짐 (스마트폰 화면에서 검사 가능)</option>
           <option value="false">끄기</option>
@@ -152,7 +152,7 @@
       </div>
 
       <div class="form-group">
-        <label>백그라운드 상태 유지 (앱 전환 시 세션 유지)</label>
+        <label for="set-bg">백그라운드 상태 유지 (앱 전환 시 세션 유지)</label>
         <select id="set-bg">
           <option value="true">켜짐</option>
           <option value="false">끄기</option>
@@ -161,13 +161,13 @@
 
       <div class="form-group">
         <label>저장된 비밀번호 (<span id="pw-count">0</span>개)</label>
-        <button id="btn-clear-passwords" class="mini-btn danger">저장된 비밀번호 전체 삭제</button>
+        <button type="button" id="btn-clear-passwords" class="mini-btn danger">저장된 비밀번호 전체 삭제</button>
       </div>
 
       <div class="status-note" id="adblock-stats">차단된 요청: 0건</div>
 
       <div class="modal-footer">
-        <button id="btn-save-settings" class="btn primary">저장 및 적용</button>
+        <button type="button" id="btn-save-settings" class="btn primary">저장 및 적용</button>
       </div>
     </div>
   </div>
@@ -175,3 +175,1150 @@
   <script src="app.js"></script>
 </body>
 </html>
+```[cite: 8]
+
+### 2. `style.css`
+
+```css
+:root {
+  --bg: #0f1117;
+  --surface: #181c27;
+  --surface-2: #22293b;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --border: #2b3245;
+  --primary: #2563eb;
+  --primary-hover: #3b82f6;
+  --danger: #dc2626;
+}
+
+html[data-theme="light"] {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-2: #e2e8f0;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #cbd5e1;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --danger: #dc2626;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.screen {
+  display: none;
+  width: 100vw;
+  height: 100vh;
+  flex-direction: column;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* 계산기 관문 */
+#calc-gate {
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.calc-card {
+  width: 100%;
+  max-width: 390px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 95vh;
+}
+
+.calc-title {
+  margin: 0;
+  text-align: center;
+  font-size: 20px;
+}
+
+.calc-display {
+  width: 100%;
+  padding: 12px;
+  font-size: 22px;
+  font-weight: 700;
+  text-align: right;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.calc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.calc-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn:active, .icon-btn:active, .mini-btn:active {
+  transform: scale(0.98);
+}
+
+.btn.op {
+  color: #60a5fa;
+}
+
+.btn.primary, .icon-btn.primary, .mini-btn.primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.btn.danger, .mini-btn.danger {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #fff;
+}
+
+.grow {
+  flex: 1;
+}
+
+.history-box {
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  min-height: 90px;
+  max-height: 150px;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.history-list.tall {
+  max-height: 60vh;
+}
+
+.history-list li {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  word-break: break-all;
+}
+
+/* 브라우저 화면 */
+.top-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.icon-btn {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.address-bar {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.sub-toolbar {
+  display: flex;
+  gap: 6px;
+  padding: 6px 8px;
+  overflow-x: auto;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.mini-btn {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pw-prompt {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #1e3a8a;
+  color: #fff;
+  font-size: 12px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.row-gap {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.mb-8 {
+  margin-bottom: 8px;
+}
+
+.tab-bar {
+  display: flex;
+  gap: 4px;
+  padding: 6px 8px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+}
+
+.tab-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  max-width: 170px;
+  white-space: nowrap;
+}
+
+.tab-item.active {
+  background: var(--surface-2);
+  border-color: var(--primary);
+}
+
+.tab-close {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 13px;
+  padding: 0 2px;
+}
+
+.viewport-container {
+  flex: 1;
+  position: relative;
+  background: #ffffff;
+}
+
+.tab-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: none;
+}
+
+.tab-frame.active {
+  display: block;
+}
+
+/* 모달 */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 9999;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 460px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  max-height: 88vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.form-group label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.form-group select {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.status-note {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+```[cite: 9]
+
+### 3. `app.js`
+
+```javascript
+const UNLOCK_TARGET = -5.1947;
+const EXCLUDED_RESULT = -5.1947;
+
+const SEARCH_ENGINES = {
+  Google: "https://www.google.com/search?q=",
+  DuckDuckGo: "https://duckduckgo.com/?q=",
+  Bing: "https://www.bing.com/search?q=",
+  Naver: "https://search.naver.com/search.naver?query=",
+};
+
+const AD_DOMAINS = [
+  "doubleclick.net",
+  "googlesyndication.com",
+  "googleadservices.com",
+  "adservice.google.com",
+  "googletagmanager.com",
+  "googletagservices.com",
+  "pagead2.googlesyndication.com",
+  "adnxs.com",
+  "criteo.com",
+  "taboola.com",
+  "outbrain.com",
+  "zedo.com",
+  "pubmatic.com",
+  "rubiconproject.com",
+  "openx.net",
+  "scorecardresearch.com",
+  "quantserve.com",
+  "popads.net",
+  "propellerads.com",
+  "adroll.com",
+  "hotjar.com",
+  "mixpanel.com",
+];
+
+const AD_PATTERNS = [
+  "/pagead/",
+  "/ads/",
+  "/adserver",
+  "/adv/",
+  "/banner",
+  "/sponsor",
+  "/tracking",
+];
+
+const STORAGE_KEYS = {
+  settings: "calc_gate_settings_v1",
+  calcHistory: "calc_gate_calc_history_v1",
+  webHistory: "calc_gate_web_history_v1",
+  passwords: "calc_gate_passwords_v1",
+};
+
+let state = {
+  settings: {
+    engine: "Google",
+    theme: "dark",
+    adblock: true,
+    pwSave: true,
+    devtools: true,
+    background: true,
+  },
+  calcHistory: [],
+  webHistory: [],
+  passwords: {},
+  blockedCount: 0,
+  tabs: [],
+  activeTabId: null,
+  pendingCredential: null,
+};
+
+function loadJson(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function saveJson(key, val) {
+  try {
+    localStorage.setItem(key, JSON.stringify(val));
+  } catch {}
+}
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme === "light" ? "light" : "dark");
+}
+
+function safeEval(expr) {
+  const cleaned = expr.trim().replace(/×/g, "*").replace(/÷/g, "/");
+  if (!cleaned) throw new Error("빈 수식");
+  if (!/^[0-9+\-*/().%\s]+$/.test(cleaned)) {
+    throw new Error("허용되지 않은 문자");
+  }
+  const fn = new Function(`"use strict"; return (${cleaned});`);
+  const res = Number(fn());
+  if (!Number.isFinite(res)) throw new Error("유효하지 않은 결과");
+  return res;
+}
+
+function formatNumber(num) {
+  return Number(num.toPrecision(12)).toString();
+}
+
+function recordCalcHistory(expr, resultNum) {
+  if (Math.abs(resultNum - EXCLUDED_RESULT) < 1e-9) return;
+  const now = new Date().toLocaleString("ko-KR", { hour12: false });
+  state.calcHistory.push({ expr, result: formatNumber(resultNum), time: now });
+  state.calcHistory = state.calcHistory.slice(-500);
+  saveJson(STORAGE_KEYS.calcHistory, state.calcHistory);
+  renderCalcHistory();
+}
+
+function renderCalcHistory() {
+  const ul = document.getElementById("calc-history-list");
+  if (!ul) return;
+  ul.innerHTML = "";
+  [...state.calcHistory].reverse().forEach((item) => {
+    const li = document.createElement("li");
+    li.textContent = `[${item.time}] ${item.expr} = ${item.result}`;
+    li.addEventListener("click", () => {
+      const disp = document.getElementById("calc-display");
+      if (disp) disp.value = item.result;
+    });
+    ul.appendChild(li);
+  });
+}
+
+function switchScreen(screenId) {
+  document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
+  const target = document.getElementById(screenId);
+  if (target) target.classList.add("active");
+}
+
+function handleCalcEvaluate() {
+  const display = document.getElementById("calc-display");
+  if (!display) return;
+  const rawExpr = display.value;
+  try {
+    const res = safeEval(rawExpr);
+    if (Math.abs(res - UNLOCK_TARGET) < 1e-9) {
+      display.value = "";
+      switchScreen("browser-screen");
+      if (state.tabs.length === 0) {
+        createTab("https://www.google.com", { openExternal: false });
+      }
+      return;
+    }
+    const formatted = formatNumber(res);
+    display.value = formatted;
+    recordCalcHistory(rawExpr, res);
+  } catch (err) {
+    alert(`계산 오류: ${err.message}`);
+  }
+}
+
+function isAdUrl(urlStr) {
+  if (!state.settings.adblock || !urlStr) return false;
+  const lower = urlStr.toLowerCase();
+  try {
+    const u = new URL(lower);
+    const host = u.hostname;
+    if (AD_DOMAINS.some((d) => host === d || host.endsWith("." + d))) {
+      state.blockedCount += 1;
+      return true;
+    }
+  } catch {}
+  if (AD_PATTERNS.some((p) => lower.includes(p))) {
+    state.blockedCount += 1;
+    return true;
+  }
+  return false;
+}
+
+function buildTargetUrl(input) {
+  const trimmed = (input || "").trim();
+  if (!trimmed) return "";
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  if (/^[a-z0-9.-]+\.[a-z]{2,}(\/.*)?$/i.test(trimmed) && !trimmed.includes(" ")) {
+    return "https://" + trimmed;
+  }
+  const base = SEARCH_ENGINES[state.settings.engine] || SEARCH_ENGINES.Google;
+  return base + encodeURIComponent(trimmed);
+}
+
+function recordWebHistory(url, title) {
+  if (!url || url.startsWith("about:") || url.startsWith("data:")) return;
+  const now = new Date().toLocaleString("ko-KR", { hour12: false });
+  const last = state.webHistory[state.webHistory.length - 1];
+  if (last && last.url === url) {
+    last.title = title || url;
+    last.time = now;
+  } else {
+    state.webHistory.push({ url, title: title || url, time: now });
+  }
+  state.webHistory = state.webHistory.slice(-1000);
+  saveJson(STORAGE_KEYS.webHistory, state.webHistory);
+}
+
+async function openInCapacitorBrowser(url) {
+  const Browser = window.Capacitor?.Plugins?.Browser;
+  if (Browser && typeof Browser.open === "function") {
+    try {
+      await Browser.open({ url });
+      return true;
+    } catch {}
+  }
+  return false;
+}
+
+function injectHelpersIntoFrame(iframe) {
+  try {
+    const doc = iframe.contentDocument;
+    if (!doc || !doc.head) return;
+
+    if (state.settings.devtools && !doc.getElementById("eruda-script")) {
+      const s = doc.createElement("script");
+      s.id = "eruda-script";
+      s.src = "https://cdn.jsdelivr.net/npm/eruda";
+      s.onload = () => {
+        try {
+          iframe.contentWindow.eruda?.init();
+        } catch {}
+      };
+      doc.head.appendChild(s);
+    }
+
+    if (state.settings.pwSave && !doc.getElementById("pw-hook-script")) {
+      const hook = doc.createElement("script");
+      hook.id = "pw-hook-script";
+      hook.textContent = `
+        (function() {
+          const host = location.hostname;
+          const saved = window.parent.__getSavedCred?.(host);
+          if (saved) {
+            const pw = document.querySelector('input[type="password"]');
+            const usr = document.querySelector('input[type="text"], input[type="email"], input[type="tel"]');
+            if (usr && !usr.value && saved.username) usr.value = saved.username;
+            if (pw && !pw.value && saved.password) pw.value = saved.password;
+          }
+          document.addEventListener('submit', function(e) {
+            const form = e.target || document;
+            const pw = form.querySelector('input[type="password"]');
+            const usr = form.querySelector('input[type="text"], input[type="email"], input[type="tel"]');
+            if (pw && pw.value) {
+              window.parent.__onCredCaptured?.({
+                host: location.hostname,
+                username: usr ? usr.value.trim() : '',
+                password: pw.value
+              });
+            }
+          }, true);
+        })();
+      `;
+      doc.head.appendChild(hook);
+    }
+  } catch {}
+}
+
+window.__getSavedCred = function (host) {
+  return state.passwords[(host || "").toLowerCase()] || null;
+};
+
+window.__onCredCaptured = function (cred) {
+  if (!state.settings.pwSave || !cred || !cred.host || !cred.password) return;
+  const host = cred.host.toLowerCase();
+  const existing = state.passwords[host];
+  if (existing && existing.username === cred.username && existing.password === cred.password) {
+    return;
+  }
+  state.pendingCredential = { host, username: cred.username || "", password: cred.password };
+  const promptText = document.getElementById("pw-prompt-text");
+  const promptBar = document.getElementById("pw-prompt-bar");
+  if (promptText) {
+    promptText.textContent = `[${host}] ${cred.username ? `(${cred.username}) ` : ""}비밀번호를 저장하시겠습니까?`;
+  }
+  if (promptBar) promptBar.classList.remove("hidden");
+};
+
+function createTab(initialUrl = "https://www.google.com", options = { openExternal: true }) {
+  const id = "tab_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+  const iframe = document.createElement("iframe");
+  iframe.className = "tab-frame";
+  iframe.id = id;
+  iframe.setAttribute("sandbox", "allow-forms allow-modals allow-popups allow-scripts allow-same-origin");
+
+  iframe.addEventListener("load", () => {
+    injectHelpersIntoFrame(iframe);
+    let title = initialUrl;
+    try {
+      title = iframe.contentDocument?.title || initialUrl;
+    } catch {}
+    const tabObj = state.tabs.find((t) => t.id === id);
+    if (tabObj) {
+      tabObj.title = title;
+      recordWebHistory(tabObj.url, title);
+    }
+    if (state.activeTabId === id) {
+      const addr = document.getElementById("address-bar");
+      if (addr) addr.value = tabObj?.url || "";
+    }
+    renderTabs();
+  });
+
+  const viewport = document.getElementById("viewport-container");
+  if (viewport) viewport.appendChild(iframe);
+  const tabObj = { id, url: initialUrl, title: "새 탭", iframe };
+  state.tabs.push(tabObj);
+  setActiveTab(id);
+  if (options.openExternal !== false) {
+    navigateTab(tabObj, initialUrl);
+  } else {
+    tabObj.url = initialUrl;
+    const addr = document.getElementById("address-bar");
+    if (addr) addr.value = initialUrl;
+    renderTabs();
+  }
+}
+
+function setActiveTab(id) {
+  state.activeTabId = id;
+  state.tabs.forEach((t) => {
+    const isAct = t.id === id;
+    t.iframe.classList.toggle("active", isAct);
+    if (isAct) {
+      const addr = document.getElementById("address-bar");
+      if (addr) addr.value = t.url;
+    }
+  });
+  renderTabs();
+}
+
+function closeTab(id) {
+  if (state.tabs.length <= 1) return;
+  const idx = state.tabs.findIndex((t) => t.id === id);
+  if (idx === -1) return;
+  const [removed] = state.tabs.splice(idx, 1);
+  removed.iframe.remove();
+  if (state.activeTabId === id) {
+    const next = state.tabs[Math.max(0, idx - 1)];
+    setActiveTab(next.id);
+  } else {
+    renderTabs();
+  }
+}
+
+function renderTabs() {
+  const bar = document.getElementById("tab-bar");
+  if (!bar) return;
+  bar.innerHTML = "";
+  state.tabs.forEach((t) => {
+    const div = document.createElement("div");
+    div.className = "tab-item" + (t.id === state.activeTabId ? " active" : "");
+    div.addEventListener("click", () => setActiveTab(t.id));
+
+    const label = document.createElement("span");
+    label.textContent = (t.title || "새 탭").slice(0, 16);
+
+    const closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "tab-close";
+    closeBtn.textContent = "×";
+    closeBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      closeTab(t.id);
+    });
+
+    div.appendChild(label);
+    div.appendChild(closeBtn);
+    bar.appendChild(div);
+  });
+}
+
+async function navigateTab(tabObj, rawInput) {
+  if (!tabObj) return;
+  const target = buildTargetUrl(rawInput);
+  if (!target) return;
+  if (isAdUrl(target)) {
+    alert("광고/트래커 URL이 차단되었습니다.");
+    return;
+  }
+  tabObj.url = target;
+  tabObj.title = target;
+  const addr = document.getElementById("address-bar");
+  if (addr) addr.value = target;
+  recordWebHistory(target, target);
+  renderTabs();
+
+  const openedInNativeBrowser = await openInCapacitorBrowser(target);
+  if (!openedInNativeBrowser) {
+    tabObj.iframe.src = target;
+  }
+}
+
+function getActiveTab() {
+  return state.tabs.find((t) => t.id === state.activeTabId) || null;
+}
+
+async function viewPageSource() {
+  const tab = getActiveTab();
+  if (!tab) return;
+  try {
+    const res = await fetch(tab.url);
+    const htmlText = await res.text();
+    const escaped = htmlText
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+    const srcDoc = `<!DOCTYPE html><html><body style="background:#0f1117;color:#e2e8f0;font-family:monospace;padding:12px;white-space:pre-wrap;">${escaped}</body></html>`;
+    tab.iframe.srcdoc = srcDoc;
+    tab.title = "소스 보기";
+    renderTabs();
+  } catch {
+    alert("크로스오리진 제한으로 직접 소스 fetch가 막힌 사이트입니다. DevTools(Elements)에서 소스를 확인하세요.");
+  }
+}
+
+function openMobileDevTools() {
+  const tab = getActiveTab();
+  if (!tab) return;
+  try {
+    const win = tab.iframe.contentWindow;
+    if (win && win.eruda) {
+      win.eruda.init();
+      win.eruda.show();
+      return;
+    }
+  } catch {}
+  injectHelpersIntoFrame(tab.iframe);
+  setTimeout(() => {
+    try {
+      tab.iframe.contentWindow?.eruda?.show();
+    } catch {
+      alert("현재 페이지에서 DevTools 오버레이를 열 수 없습니다.");
+    }
+  }, 500);
+}
+
+function renderWebHistory(filterText = "") {
+  const ul = document.getElementById("web-history-list");
+  if (!ul) return;
+  ul.innerHTML = "";
+  const q = filterText.trim().toLowerCase();
+  [...state.webHistory]
+    .reverse()
+    .filter((item) => !q || item.title.toLowerCase().includes(q) || item.url.toLowerCase().includes(q))
+    .forEach((item) => {
+      const li = document.createElement("li");
+      li.textContent = `[${item.time}] ${item.title} — ${item.url}`;
+      li.addEventListener("click", () => {
+        const modal = document.getElementById("history-modal");
+        if (modal) modal.classList.add("hidden");
+        createTab(item.url);
+      });
+      ul.appendChild(li);
+    });
+}
+
+function bindClick(id, handler) {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener("click", handler);
+}
+
+function initEvents() {
+  document.querySelectorAll("[data-val]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const d = document.getElementById("calc-display");
+      if (d) d.value += btn.dataset.val;
+    });
+  });
+
+  bindClick("btn-clear", () => {
+    const d = document.getElementById("calc-display");
+    if (d) d.value = "";
+  });
+
+  bindClick("btn-backspace", () => {
+    const d = document.getElementById("calc-display");
+    if (d) d.value = d.value.slice(0, -1);
+  });
+
+  bindClick("btn-eval", handleCalcEvaluate);
+
+  const calcDisplay = document.getElementById("calc-display");
+  if (calcDisplay) {
+    calcDisplay.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") handleCalcEvaluate();
+    });
+  }
+
+  bindClick("btn-clear-calc-hist", () => {
+    state.calcHistory = [];
+    saveJson(STORAGE_KEYS.calcHistory, []);
+    renderCalcHistory();
+  });
+
+  bindClick("btn-lock-calc", () => switchScreen("calc-gate"));
+  bindClick("btn-new-tab", () => createTab("https://www.google.com", { openExternal: false }));
+  bindClick("btn-go", () => {
+    const addr = document.getElementById("address-bar");
+    navigateTab(getActiveTab(), addr ? addr.value : "");
+  });
+
+  const addrBar = document.getElementById("address-bar");
+  if (addrBar) {
+    addrBar.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        navigateTab(getActiveTab(), e.target.value);
+      }
+    });
+  }
+
+  bindClick("btn-home", () => {
+    navigateTab(getActiveTab(), "https://www.google.com");
+  });
+
+  bindClick("btn-reload", () => {
+    const t = getActiveTab();
+    if (t) navigateTab(t, t.url);
+  });
+
+  bindClick("btn-back", () => {
+    try {
+      getActiveTab()?.iframe.contentWindow?.history.back();
+    } catch {}
+  });
+
+  bindClick("btn-forward", () => {
+    try {
+      getActiveTab()?.iframe.contentWindow?.history.forward();
+    } catch {}
+  });
+
+  bindClick("btn-source", viewPageSource);
+  bindClick("btn-devtools", openMobileDevTools);
+
+  bindClick("btn-pw-save", () => {
+    if (state.pendingCredential) {
+      state.passwords[state.pendingCredential.host] = {
+        username: state.pendingCredential.username,
+        password: state.pendingCredential.password,
+      };
+      saveJson(STORAGE_KEYS.passwords, state.passwords);
+      state.pendingCredential = null;
+    }
+    const bar = document.getElementById("pw-prompt-bar");
+    if (bar) bar.classList.add("hidden");
+  });
+
+  bindClick("btn-pw-dismiss", () => {
+    state.pendingCredential = null;
+    const bar = document.getElementById("pw-prompt-bar");
+    if (bar) bar.classList.add("hidden");
+  });
+
+  bindClick("btn-history", () => {
+    renderWebHistory("");
+    const modal = document.getElementById("history-modal");
+    if (modal) modal.classList.remove("hidden");
+  });
+
+  bindClick("btn-close-history", () => {
+    const modal = document.getElementById("history-modal");
+    if (modal) modal.classList.add("hidden");
+  });
+
+  const histSearch = document.getElementById("history-search");
+  if (histSearch) {
+    histSearch.addEventListener("input", (e) => {
+      renderWebHistory(e.target.value);
+    });
+  }
+
+  bindClick("btn-clear-history", () => {
+    state.webHistory = [];
+    saveJson(STORAGE_KEYS.webHistory, []);
+    renderWebHistory("");
+  });
+
+  bindClick("btn-settings", () => {
+    const setEngine = document.getElementById("set-engine");
+    const setTheme = document.getElementById("set-theme");
+    const setAdblock = document.getElementById("set-adblock");
+    const setPwsave = document.getElementById("set-pwsave");
+    const setDevtools = document.getElementById("set-devtools");
+    const setBg = document.getElementById("set-bg");
+    const pwCount = document.getElementById("pw-count");
+    const adStats = document.getElementById("adblock-stats");
+    const modal = document.getElementById("settings-modal");
+
+    if (setEngine) setEngine.value = state.settings.engine;
+    if (setTheme) setTheme.value = state.settings.theme;
+    if (setAdblock) setAdblock.value = String(state.settings.adblock);
+    if (setPwsave) setPwsave.value = String(state.settings.pwSave);
+    if (setDevtools) setDevtools.value = String(state.settings.devtools);
+    if (setBg) setBg.value = String(state.settings.background);
+    if (pwCount) pwCount.textContent = String(Object.keys(state.passwords).length);
+    if (adStats) adStats.textContent = `차단된 요청: ${state.blockedCount}건`;
+    if (modal) modal.classList.remove("hidden");
+  });
+
+  bindClick("btn-close-settings", () => {
+    const modal = document.getElementById("settings-modal");
+    if (modal) modal.classList.add("hidden");
+  });
+
+  bindClick("btn-clear-passwords", () => {
+    state.passwords = {};
+    saveJson(STORAGE_KEYS.passwords, {});
+    const pwCount = document.getElementById("pw-count");
+    if (pwCount) pwCount.textContent = "0";
+  });
+
+  bindClick("btn-save-settings", () => {
+    const setEngine = document.getElementById("set-engine");
+    const setTheme = document.getElementById("set-theme");
+    const setAdblock = document.getElementById("set-adblock");
+    const setPwsave = document.getElementById("set-pwsave");
+    const setDevtools = document.getElementById("set-devtools");
+    const setBg = document.getElementById("set-bg");
+    const modal = document.getElementById("settings-modal");
+
+    state.settings = {
+      engine: setEngine ? setEngine.value : state.settings.engine,
+      theme: setTheme ? setTheme.value : state.settings.theme,
+      adblock: setAdblock ? setAdblock.value === "true" : state.settings.adblock,
+      pwSave: setPwsave ? setPwsave.value === "true" : state.settings.pwSave,
+      devtools: setDevtools ? setDevtools.value === "true" : state.settings.devtools,
+      background: setBg ? setBg.value === "true" : state.settings.background,
+    };
+    saveJson(STORAGE_KEYS.settings, state.settings);
+    applyTheme(state.settings.theme);
+    if (modal) modal.classList.add("hidden");
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  try {
+    state.settings = { ...state.settings, ...loadJson(STORAGE_KEYS.settings, {}) };
+  } catch {}
+  try {
+    state.calcHistory = loadJson(STORAGE_KEYS.calcHistory, []);
+  } catch {}
+  try {
+    state.webHistory = loadJson(STORAGE_KEYS.webHistory, []);
+  } catch {}
+  try {
+    state.passwords = loadJson(STORAGE_KEYS.passwords, {});
+  } catch {}
+  try {
+    applyTheme(state.settings.theme);
+  } catch {}
+  try {
+    renderCalcHistory();
+  } catch {}
+  try {
+    initEvents();
+  } catch (err) {
+    alert("초기화 오류: " + err.message);
+  }
+});
+```[cite: 7, 10]
+
+### 4. `package.json`
+
+```json
+{
+  "name": "calculator-gate-app",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "cap:add:android": "npx cap add android",
+    "cap:sync": "npx cap sync android",
+    "cap:copy": "npx cap copy android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/app": "^6.0.1",
+    "@capacitor/browser": "^6.0.2",
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/preferences": "^6.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}
+```[cite: 12]
+
+### 5. `capacitor.config.json`
+
+```json
+{
+  "appId": "com.jsbi110.calculator",
+  "appName": "계산기",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true,
+    "webContentsDebuggingEnabled": true
+  }
+}
+```[cite: 11]
+
+### 6. `.github/workflows/build-apk.yml`
+
+```yaml
+name: Build Android APK
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - name: Cache Gradle packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+
+      - name: Install dependencies and initialize Capacitor Android
+        run: |
+          npm install
+          npx cap add android
+          npx cap sync android
+
+      - name: Build Debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --rerun-tasks --no-daemon || ./gradlew assembleDebug --no-daemon
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: calculator-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+```[cite: 10]
+
+저장소에서 `index.html`, `style.css`, `app.js`가 `www/` 폴더 아래에 있다면 해당 경로의 파일도 같은 내용으로 맞춘 뒤 `main` 브랜치에 커밋하고 새 APK를 빌드·설치해 보세요[cite: 10, 11].
