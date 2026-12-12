@@ -114,12 +114,14 @@ function recordCalcHistory(expr, resultNum) {
 
 function renderCalcHistory() {
   const ul = document.getElementById("calc-history-list");
+  if (!ul) return;
   ul.innerHTML = "";
   [...state.calcHistory].reverse().forEach((item) => {
     const li = document.createElement("li");
     li.textContent = `[${item.time}] ${item.expr} = ${item.result}`;
     li.addEventListener("click", () => {
-      document.getElementById("calc-display").value = item.result;
+      const disp = document.getElementById("calc-display");
+      if (disp) disp.value = item.result;
     });
     ul.appendChild(li);
   });
@@ -127,13 +129,16 @@ function renderCalcHistory() {
 
 function switchScreen(screenId) {
   document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
-  document.getElementById(screenId).classList.add("active");
+  const target = document.getElementById(screenId);
+  if (target) target.classList.add("active");
 }
 
 function handleCalcEvaluate() {
   const display = document.getElementById("calc-display");
+  if (!display) return;
+  const rawExpr = display.value;
   try {
-    const res = safeEval(display.value);
+    const res = safeEval(rawExpr);
     if (Math.abs(res - UNLOCK_TARGET) < 1e-9) {
       display.value = "";
       switchScreen("browser-screen");
@@ -142,8 +147,9 @@ function handleCalcEvaluate() {
       }
       return;
     }
-    display.value = formatNumber(res);
-    recordCalcHistory(display.value, res);
+    const formatted = formatNumber(res);
+    display.value = formatted;
+    recordCalcHistory(rawExpr, res);
   } catch (err) {
     alert(`계산 오류: ${err.message}`);
   }
@@ -264,9 +270,12 @@ window.__onCredCaptured = function (cred) {
     return;
   }
   state.pendingCredential = { host, username: cred.username || "", password: cred.password };
-  document.getElementById("pw-prompt-text").textContent =
-    `[${host}] ${cred.username ? `(${cred.username}) ` : ""}비밀번호를 저장하시겠습니까?`;
-  document.getElementById("pw-prompt-bar").classList.remove("hidden");
+  const promptText = document.getElementById("pw-prompt-text");
+  const promptBar = document.getElementById("pw-prompt-bar");
+  if (promptText) {
+    promptText.textContent = `[${host}] ${cred.username ? `(${cred.username}) ` : ""}비밀번호를 저장하시겠습니까?`;
+  }
+  if (promptBar) promptBar.classList.remove("hidden");
 };
 
 function createTab(initialUrl = "https://www.google.com", options = { openExternal: true }) {
@@ -288,12 +297,14 @@ function createTab(initialUrl = "https://www.google.com", options = { openExtern
       recordWebHistory(tabObj.url, title);
     }
     if (state.activeTabId === id) {
-      document.getElementById("address-bar").value = tabObj?.url || "";
+      const addr = document.getElementById("address-bar");
+      if (addr) addr.value = tabObj?.url || "";
     }
     renderTabs();
   });
 
-  document.getElementById("viewport-container").appendChild(iframe);
+  const viewport = document.getElementById("viewport-container");
+  if (viewport) viewport.appendChild(iframe);
   const tabObj = { id, url: initialUrl, title: "새 탭", iframe };
   state.tabs.push(tabObj);
   setActiveTab(id);
@@ -301,7 +312,8 @@ function createTab(initialUrl = "https://www.google.com", options = { openExtern
     navigateTab(tabObj, initialUrl);
   } else {
     tabObj.url = initialUrl;
-    document.getElementById("address-bar").value = initialUrl;
+    const addr = document.getElementById("address-bar");
+    if (addr) addr.value = initialUrl;
     renderTabs();
   }
 }
@@ -312,7 +324,8 @@ function setActiveTab(id) {
     const isAct = t.id === id;
     t.iframe.classList.toggle("active", isAct);
     if (isAct) {
-      document.getElementById("address-bar").value = t.url;
+      const addr = document.getElementById("address-bar");
+      if (addr) addr.value = t.url;
     }
   });
   renderTabs();
@@ -334,6 +347,7 @@ function closeTab(id) {
 
 function renderTabs() {
   const bar = document.getElementById("tab-bar");
+  if (!bar) return;
   bar.innerHTML = "";
   state.tabs.forEach((t) => {
     const div = document.createElement("div");
@@ -344,6 +358,7 @@ function renderTabs() {
     label.textContent = (t.title || "새 탭").slice(0, 16);
 
     const closeBtn = document.createElement("button");
+    closeBtn.type = "button";
     closeBtn.className = "tab-close";
     closeBtn.textContent = "×";
     closeBtn.addEventListener("click", (e) => {
@@ -367,7 +382,8 @@ async function navigateTab(tabObj, rawInput) {
   }
   tabObj.url = target;
   tabObj.title = target;
-  document.getElementById("address-bar").value = target;
+  const addr = document.getElementById("address-bar");
+  if (addr) addr.value = target;
   recordWebHistory(target, target);
   renderTabs();
 
@@ -423,6 +439,7 @@ function openMobileDevTools() {
 
 function renderWebHistory(filterText = "") {
   const ul = document.getElementById("web-history-list");
+  if (!ul) return;
   ul.innerHTML = "";
   const q = filterText.trim().toLowerCase();
   [...state.webHistory]
@@ -432,143 +449,253 @@ function renderWebHistory(filterText = "") {
       const li = document.createElement("li");
       li.textContent = `[${item.time}] ${item.title} — ${item.url}`;
       li.addEventListener("click", () => {
-        document.getElementById("history-modal").classList.add("hidden");
+        const modal = document.getElementById("history-modal");
+        if (modal) modal.classList.add("hidden");
         createTab(item.url);
       });
       ul.appendChild(li);
     });
 }
 
+let __eventsBound = false;
+
 function initEvents() {
-  document.querySelectorAll("[data-val]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.getElementById("calc-display").value += btn.dataset.val;
-    });
-  });
-  document.getElementById("btn-clear").addEventListener("click", () => {
-    document.getElementById("calc-display").value = "";
-  });
-  document.getElementById("btn-backspace").addEventListener("click", () => {
-    const d = document.getElementById("calc-display");
-    d.value = d.value.slice(0, -1);
-  });
-  document.getElementById("btn-eval").addEventListener("click", handleCalcEvaluate);
-  document.getElementById("calc-display").addEventListener("keydown", (e) => {
-    if (e.key === "Enter") handleCalcEvaluate();
-  });
-  document.getElementById("btn-clear-calc-hist").addEventListener("click", () => {
-    state.calcHistory = [];
-    saveJson(STORAGE_KEYS.calcHistory, []);
-    renderCalcHistory();
-  });
+  if (__eventsBound) return;
+  __eventsBound = true;
 
-  document.getElementById("btn-lock-calc").addEventListener("click", () => switchScreen("calc-gate"));
-  document.getElementById("btn-new-tab").addEventListener("click", () =>
-    createTab("https://www.google.com", { openExternal: false })
-  );
-  document.getElementById("btn-go").addEventListener("click", () => {
-    navigateTab(getActiveTab(), document.getElementById("address-bar").value);
-  });
-  document.getElementById("address-bar").addEventListener("keydown", (e) => {
-    if (e.key === "Enter") {
-      navigateTab(getActiveTab(), document.getElementById("address-bar").value);
+  document.addEventListener("click", (e) => {
+    const valBtn = e.target.closest("[data-val]");
+    if (valBtn) {
+      const d = document.getElementById("calc-display");
+      if (d) d.value = (d.value || "") + valBtn.dataset.val;
+      return;
     }
-  });
-  document.getElementById("btn-home").addEventListener("click", () => {
-    navigateTab(getActiveTab(), "https://www.google.com");
-  });
-  document.getElementById("btn-reload").addEventListener("click", () => {
-    const t = getActiveTab();
-    if (t) navigateTab(t, t.url);
-  });
-  document.getElementById("btn-back").addEventListener("click", () => {
-    try {
-      getActiveTab()?.iframe.contentWindow?.history.back();
-    } catch {}
-  });
-  document.getElementById("btn-forward").addEventListener("click", () => {
-    try {
-      getActiveTab()?.iframe.contentWindow?.history.forward();
-    } catch {}
-  });
-  document.getElementById("btn-source").addEventListener("click", viewPageSource);
-  document.getElementById("btn-devtools").addEventListener("click", openMobileDevTools);
 
-  document.getElementById("btn-pw-save").addEventListener("click", () => {
-    if (state.pendingCredential) {
-      state.passwords[state.pendingCredential.host] = {
-        username: state.pendingCredential.username,
-        password: state.pendingCredential.password,
-      };
-      saveJson(STORAGE_KEYS.passwords, state.passwords);
+    if (e.target.closest("#btn-clear")) {
+      const d = document.getElementById("calc-display");
+      if (d) d.value = "";
+      return;
+    }
+
+    if (e.target.closest("#btn-backspace")) {
+      const d = document.getElementById("calc-display");
+      if (d) d.value = (d.value || "").slice(0, -1);
+      return;
+    }
+
+    if (e.target.closest("#btn-eval")) {
+      handleCalcEvaluate();
+      return;
+    }
+
+    if (e.target.closest("#btn-clear-calc-hist")) {
+      state.calcHistory = [];
+      saveJson(STORAGE_KEYS.calcHistory, []);
+      renderCalcHistory();
+      return;
+    }
+
+    if (e.target.closest("#btn-lock-calc")) {
+      switchScreen("calc-gate");
+      return;
+    }
+
+    if (e.target.closest("#btn-new-tab")) {
+      createTab("https://www.google.com", { openExternal: false });
+      return;
+    }
+
+    if (e.target.closest("#btn-go")) {
+      const addr = document.getElementById("address-bar");
+      navigateTab(getActiveTab(), addr ? addr.value : "");
+      return;
+    }
+
+    if (e.target.closest("#btn-home")) {
+      navigateTab(getActiveTab(), "https://www.google.com");
+      return;
+    }
+
+    if (e.target.closest("#btn-reload")) {
+      const t = getActiveTab();
+      if (t) navigateTab(t, t.url);
+      return;
+    }
+
+    if (e.target.closest("#btn-back")) {
+      try {
+        getActiveTab()?.iframe.contentWindow?.history.back();
+      } catch {}
+      return;
+    }
+
+    if (e.target.closest("#btn-forward")) {
+      try {
+        getActiveTab()?.iframe.contentWindow?.history.forward();
+      } catch {}
+      return;
+    }
+
+    if (e.target.closest("#btn-source")) {
+      viewPageSource();
+      return;
+    }
+
+    if (e.target.closest("#btn-devtools")) {
+      openMobileDevTools();
+      return;
+    }
+
+    if (e.target.closest("#btn-pw-save")) {
+      if (state.pendingCredential) {
+        state.passwords[state.pendingCredential.host] = {
+          username: state.pendingCredential.username,
+          password: state.pendingCredential.password,
+        };
+        saveJson(STORAGE_KEYS.passwords, state.passwords);
+        state.pendingCredential = null;
+      }
+      const bar = document.getElementById("pw-prompt-bar");
+      if (bar) bar.classList.add("hidden");
+      return;
+    }
+
+    if (e.target.closest("#btn-pw-dismiss")) {
       state.pendingCredential = null;
+      const bar = document.getElementById("pw-prompt-bar");
+      if (bar) bar.classList.add("hidden");
+      return;
     }
-    document.getElementById("pw-prompt-bar").classList.add("hidden");
-  });
-  document.getElementById("btn-pw-dismiss").addEventListener("click", () => {
-    state.pendingCredential = null;
-    document.getElementById("pw-prompt-bar").classList.add("hidden");
+
+    if (e.target.closest("#btn-history")) {
+      renderWebHistory("");
+      const modal = document.getElementById("history-modal");
+      if (modal) modal.classList.remove("hidden");
+      return;
+    }
+
+    if (e.target.closest("#btn-close-history")) {
+      const modal = document.getElementById("history-modal");
+      if (modal) modal.classList.add("hidden");
+      return;
+    }
+
+    if (e.target.closest("#btn-clear-history")) {
+      state.webHistory = [];
+      saveJson(STORAGE_KEYS.webHistory, []);
+      renderWebHistory("");
+      return;
+    }
+
+    if (e.target.closest("#btn-settings")) {
+      const setEngine = document.getElementById("set-engine");
+      const setTheme = document.getElementById("set-theme");
+      const setAdblock = document.getElementById("set-adblock");
+      const setPwsave = document.getElementById("set-pwsave");
+      const setDevtools = document.getElementById("set-devtools");
+      const setBg = document.getElementById("set-bg");
+      const pwCount = document.getElementById("pw-count");
+      const adStats = document.getElementById("adblock-stats");
+      const modal = document.getElementById("settings-modal");
+
+      if (setEngine) setEngine.value = state.settings.engine;
+      if (setTheme) setTheme.value = state.settings.theme;
+      if (setAdblock) setAdblock.value = String(state.settings.adblock);
+      if (setPwsave) setPwsave.value = String(state.settings.pwSave);
+      if (setDevtools) setDevtools.value = String(state.settings.devtools);
+      if (setBg) setBg.value = String(state.settings.background);
+      if (pwCount) pwCount.textContent = String(Object.keys(state.passwords).length);
+      if (adStats) adStats.textContent = `차단된 요청: ${state.blockedCount}건`;
+      if (modal) modal.classList.remove("hidden");
+      return;
+    }
+
+    if (e.target.closest("#btn-close-settings")) {
+      const modal = document.getElementById("settings-modal");
+      if (modal) modal.classList.add("hidden");
+      return;
+    }
+
+    if (e.target.closest("#btn-clear-passwords")) {
+      state.passwords = {};
+      saveJson(STORAGE_KEYS.passwords, {});
+      const pwCount = document.getElementById("pw-count");
+      if (pwCount) pwCount.textContent = "0";
+      return;
+    }
+
+    if (e.target.closest("#btn-save-settings")) {
+      const setEngine = document.getElementById("set-engine");
+      const setTheme = document.getElementById("set-theme");
+      const setAdblock = document.getElementById("set-adblock");
+      const setPwsave = document.getElementById("set-pwsave");
+      const setDevtools = document.getElementById("set-devtools");
+      const setBg = document.getElementById("set-bg");
+      const modal = document.getElementById("settings-modal");
+
+      state.settings = {
+        engine: setEngine ? setEngine.value : state.settings.engine,
+        theme: setTheme ? setTheme.value : state.settings.theme,
+        adblock: setAdblock ? setAdblock.value === "true" : state.settings.adblock,
+        pwSave: setPwsave ? setPwsave.value === "true" : state.settings.pwSave,
+        devtools: setDevtools ? setDevtools.value === "true" : state.settings.devtools,
+        background: setBg ? setBg.value === "true" : state.settings.background,
+      };
+      saveJson(STORAGE_KEYS.settings, state.settings);
+      applyTheme(state.settings.theme);
+      if (modal) modal.classList.add("hidden");
+    }
   });
 
-  document.getElementById("btn-history").addEventListener("click", () => {
-    renderWebHistory("");
-    document.getElementById("history-modal").classList.remove("hidden");
-  });
-  document.getElementById("btn-close-history").addEventListener("click", () => {
-    document.getElementById("history-modal").classList.add("hidden");
-  });
-  document.getElementById("history-search").addEventListener("input", (e) => {
-    renderWebHistory(e.target.value);
-  });
-  document.getElementById("btn-clear-history").addEventListener("click", () => {
-    state.webHistory = [];
-    saveJson(STORAGE_KEYS.webHistory, []);
-    renderWebHistory("");
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter") return;
+    if (e.target && e.target.id === "calc-display") {
+      handleCalcEvaluate();
+    } else if (e.target && e.target.id === "address-bar") {
+      navigateTab(getActiveTab(), e.target.value);
+    }
   });
 
-  document.getElementById("btn-settings").addEventListener("click", () => {
-    document.getElementById("set-engine").value = state.settings.engine;
-    document.getElementById("set-theme").value = state.settings.theme;
-    document.getElementById("set-adblock").value = String(state.settings.adblock);
-    document.getElementById("set-pwsave").value = String(state.settings.pwSave);
-    document.getElementById("set-devtools").value = String(state.settings.devtools);
-    document.getElementById("set-bg").value = String(state.settings.background);
-    document.getElementById("pw-count").textContent = String(Object.keys(state.passwords).length);
-    document.getElementById("adblock-stats").textContent = `차단된 요청: ${state.blockedCount}건`;
-    document.getElementById("settings-modal").classList.remove("hidden");
-  });
-  document.getElementById("btn-close-settings").addEventListener("click", () => {
-    document.getElementById("settings-modal").classList.add("hidden");
-  });
-  document.getElementById("btn-clear-passwords").addEventListener("click", () => {
-    state.passwords = {};
-    saveJson(STORAGE_KEYS.passwords, {});
-    document.getElementById("pw-count").textContent = "0";
-  });
-  document.getElementById("btn-save-settings").addEventListener("click", () => {
-    state.settings = {
-      engine: document.getElementById("set-engine").value,
-      theme: document.getElementById("set-theme").value,
-      adblock: document.getElementById("set-adblock").value === "true",
-      pwSave: document.getElementById("set-pwsave").value === "true",
-      devtools: document.getElementById("set-devtools").value === "true",
-      background: document.getElementById("set-bg").value === "true",
-    };
-    saveJson(STORAGE_KEYS.settings, state.settings);
-    applyTheme(state.settings.theme);
-    document.getElementById("settings-modal").classList.add("hidden");
+  document.addEventListener("input", (e) => {
+    if (e.target && e.target.id === "history-search") {
+      renderWebHistory(e.target.value);
+    }
   });
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  state.settings = { ...state.settings, ...loadJson(STORAGE_KEYS.settings, {}) };
-  state.calcHistory = loadJson(STORAGE_KEYS.calcHistory, []);
-  state.webHistory = loadJson(STORAGE_KEYS.webHistory, []);
-  state.passwords = loadJson(STORAGE_KEYS.passwords, {});
-  applyTheme(state.settings.theme);
-  renderCalcHistory();
-  initEvents();
-});
-```[cite: 10, 14]
+let __calcAppInitialized = false;
 
-`package.json`과 `app.js`를 GitHub에 반영한 뒤 Actions 빌드가 끝나면 새 APK로 다시 설치해 보세요[cite: 10, 12, 13]. 혹시 `www` 폴더 안에 `app.js`가 들어 있는 구조라면 `www/app.js`도 같은 내용으로 맞춰 주셔야 합니다[cite: 13].
+function bootCalculatorApp() {
+  if (__calcAppInitialized) return;
+  __calcAppInitialized = true;
+
+  try {
+    state.settings = { ...state.settings, ...loadJson(STORAGE_KEYS.settings, {}) };
+  } catch {}
+  try {
+    state.calcHistory = loadJson(STORAGE_KEYS.calcHistory, []);
+  } catch {}
+  try {
+    state.webHistory = loadJson(STORAGE_KEYS.webHistory, []);
+  } catch {}
+  try {
+    state.passwords = loadJson(STORAGE_KEYS.passwords, {});
+  } catch {}
+  try {
+    applyTheme(state.settings.theme);
+  } catch {}
+  try {
+    renderCalcHistory();
+  } catch {}
+  try {
+    initEvents();
+  } catch (err) {
+    alert("초기화 오류: " + err.message);
+  }
+}
+
+document.addEventListener("DOMContentLoaded", bootCalculatorApp);
+window.addEventListener("load", bootCalculatorApp);
+if (document.readyState === "interactive" || document.readyState === "complete") {
+  bootCalculatorApp();
+}
