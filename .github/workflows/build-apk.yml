@@ -34,11 +34,77 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-gradle-
 
-      - name: Install dependencies and initialize Capacitor Android
+      - name: Install dependencies and bundle local Eruda
         run: |
           npm install
-          npx cap add android
+          mkdir -p www
+          if [ -f node_modules/eruda/eruda.js ]; then
+            cp node_modules/eruda/eruda.js eruda.min.js
+            cp node_modules/eruda/eruda.js www/eruda.min.js
+          fi
+
+      - name: Initialize Capacitor Android and inject native WebView Eruda hook
+        run: |
+          npx cap add android || true
           npx cap sync android
+          python3 - << 'PY'
+          import glob, os
+
+          # MainActivity.java 또는 MainActivity.kt 찾아서 WebViewClient에 페이지 로드 시 Eruda 자동 주입 추가
+          for path in glob.glob("android/app/src/main/**/MainActivity.*", recursive=True):
+              with open(path, "r", encoding="utf-8") as f:
+                  src = f.read()
+              if "onPageFinished" in src:
+                  continue
+              if path.endswith(".java"):
+                  hook = '''
+    @Override
+    public void onStart() {
+        super.onStart();
+        if (this.bridge != null && this.bridge.getWebView() != null) {
+            android.webkit.WebView wv = this.bridge.getWebView();
+            wv.getSettings().setJavaScriptEnabled(true);
+            wv.getSettings().setDomStorageEnabled(true);
+            final android.webkit.WebViewClient orig = wv.getWebViewClient();
+            wv.setWebViewClient(new android.webkit.WebViewClient() {
+                @Override
+                public void onPageFinished(android.webkit.WebView view, String url) {
+                    if (orig != null) orig.onPageFinished(view, url);
+                    String js = "(function(){if(window.__nativeErudaInjected)return;window.__nativeErudaInjected=true;var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/eruda';s.onload=function(){try{eruda.init();}catch(e){}};document.head.appendChild(s);})();";
+                    view.evaluateJavascript(js, null);
+                }
+            });
+        }
+    }
+'''
+                  idx = src.rfind("}")
+                  if idx != -1:
+                      src = src[:idx] + hook + src[idx:]
+                      with open(path, "w", encoding="utf-8") as f:
+                          f.write(src)
+              elif path.endswith(".kt"):
+                  hook = '''
+    override fun onStart() {
+        super.onStart()
+        val wv = this.bridge?.webView ?: return
+        wv.settings.javaScriptEnabled = true
+        wv.settings.domStorageEnabled = true
+        val orig = wv.webViewClient
+        wv.webViewClient = object : android.webkit.WebViewClient() {
+            override fun onPageFinished(view: android.webkit.WebView?, url: String?) {
+                orig?.onPageFinished(view, url)
+                val js = "(function(){if(window.__nativeErudaInjected)return;window.__nativeErudaInjected=true;var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/eruda';s.onload=function(){try{eruda.init();}catch(e){}};document.head.appendChild(s);})();"
+                view?.evaluateJavascript(js, null)
+            }
+        }
+    }
+'''
+                  idx = src.rfind("}")
+                  if idx != -1:
+                      src = src[:idx] + hook + src[idx:]
+                      with open(path, "w", encoding="utf-8") as f:
+                          f.write(src)
+          PY
 
       - name: Build Debug APK
         run: |
