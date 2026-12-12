@@ -138,7 +138,7 @@ function handleCalcEvaluate() {
       display.value = "";
       switchScreen("browser-screen");
       if (state.tabs.length === 0) {
-        createTab("https://www.google.com");
+        createTab("https://www.google.com", { openExternal: false });
       }
       return;
     }
@@ -190,6 +190,17 @@ function recordWebHistory(url, title) {
   }
   state.webHistory = state.webHistory.slice(-1000);
   saveJson(STORAGE_KEYS.webHistory, state.webHistory);
+}
+
+async function openInCapacitorBrowser(url) {
+  const Browser = window.Capacitor?.Plugins?.Browser;
+  if (Browser && typeof Browser.open === "function") {
+    try {
+      await Browser.open({ url });
+      return true;
+    } catch {}
+  }
+  return false;
 }
 
 function injectHelpersIntoFrame(iframe) {
@@ -258,7 +269,7 @@ window.__onCredCaptured = function (cred) {
   document.getElementById("pw-prompt-bar").classList.remove("hidden");
 };
 
-function createTab(initialUrl = "https://www.google.com") {
+function createTab(initialUrl = "https://www.google.com", options = { openExternal: true }) {
   const id = "tab_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
   const iframe = document.createElement("iframe");
   iframe.className = "tab-frame";
@@ -286,7 +297,13 @@ function createTab(initialUrl = "https://www.google.com") {
   const tabObj = { id, url: initialUrl, title: "새 탭", iframe };
   state.tabs.push(tabObj);
   setActiveTab(id);
-  navigateTab(tabObj, initialUrl);
+  if (options.openExternal !== false) {
+    navigateTab(tabObj, initialUrl);
+  } else {
+    tabObj.url = initialUrl;
+    document.getElementById("address-bar").value = initialUrl;
+    renderTabs();
+  }
 }
 
 function setActiveTab(id) {
@@ -340,7 +357,7 @@ function renderTabs() {
   });
 }
 
-function navigateTab(tabObj, rawInput) {
+async function navigateTab(tabObj, rawInput) {
   if (!tabObj) return;
   const target = buildTargetUrl(rawInput);
   if (!target) return;
@@ -349,8 +366,15 @@ function navigateTab(tabObj, rawInput) {
     return;
   }
   tabObj.url = target;
+  tabObj.title = target;
   document.getElementById("address-bar").value = target;
-  tabObj.iframe.src = target;
+  recordWebHistory(target, target);
+  renderTabs();
+
+  const openedInNativeBrowser = await openInCapacitorBrowser(target);
+  if (!openedInNativeBrowser) {
+    tabObj.iframe.src = target;
+  }
 }
 
 function getActiveTab() {
@@ -439,7 +463,9 @@ function initEvents() {
   });
 
   document.getElementById("btn-lock-calc").addEventListener("click", () => switchScreen("calc-gate"));
-  document.getElementById("btn-new-tab").addEventListener("click", () => createTab("https://www.google.com"));
+  document.getElementById("btn-new-tab").addEventListener("click", () =>
+    createTab("https://www.google.com", { openExternal: false })
+  );
   document.getElementById("btn-go").addEventListener("click", () => {
     navigateTab(getActiveTab(), document.getElementById("address-bar").value);
   });
@@ -453,7 +479,7 @@ function initEvents() {
   });
   document.getElementById("btn-reload").addEventListener("click", () => {
     const t = getActiveTab();
-    if (t) t.iframe.src = t.url;
+    if (t) navigateTab(t, t.url);
   });
   document.getElementById("btn-back").addEventListener("click", () => {
     try {
@@ -543,3 +569,6 @@ document.addEventListener("DOMContentLoaded", () => {
   renderCalcHistory();
   initEvents();
 });
+```[cite: 10, 14]
+
+`package.json`과 `app.js`를 GitHub에 반영한 뒤 Actions 빌드가 끝나면 새 APK로 다시 설치해 보세요[cite: 10, 12, 13]. 혹시 `www` 폴더 안에 `app.js`가 들어 있는 구조라면 `www/app.js`도 같은 내용으로 맞춰 주셔야 합니다[cite: 13].
