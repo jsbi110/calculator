@@ -52,6 +52,7 @@ const STORAGE_KEYS = {
 
 let state = {
   settings: {
+    openMode: "iframe", // "iframe" | "webview" | "browser"
     engine: "Google",
     theme: "dark",
     adblock: true,
@@ -143,7 +144,7 @@ function handleCalcEvaluate() {
       display.value = "";
       switchScreen("browser-screen");
       if (state.tabs.length === 0) {
-        createTab("https://www.google.com", { openExternal: false });
+        createTab("https://www.google.com", { autoNavigate: false });
       }
       return;
     }
@@ -278,7 +279,7 @@ window.__onCredCaptured = function (cred) {
   if (promptBar) promptBar.classList.remove("hidden");
 };
 
-function createTab(initialUrl = "https://www.google.com", options = { openExternal: true }) {
+function createTab(initialUrl = "https://www.google.com", options = { autoNavigate: true }) {
   const id = "tab_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
   const iframe = document.createElement("iframe");
   iframe.className = "tab-frame";
@@ -308,7 +309,8 @@ function createTab(initialUrl = "https://www.google.com", options = { openExtern
   const tabObj = { id, url: initialUrl, title: "새 탭", iframe };
   state.tabs.push(tabObj);
   setActiveTab(id);
-  if (options.openExternal !== false) {
+
+  if (options && options.autoNavigate !== false) {
     navigateTab(tabObj, initialUrl);
   } else {
     tabObj.url = initialUrl;
@@ -387,10 +389,25 @@ async function navigateTab(tabObj, rawInput) {
   recordWebHistory(target, target);
   renderTabs();
 
-  const openedInNativeBrowser = await openInCapacitorBrowser(target);
-  if (!openedInNativeBrowser) {
-    tabObj.iframe.src = target;
+  const mode = state.settings.openMode || "iframe";
+
+  if (mode === "webview") {
+    // 2. 앱 전체 화면 이동 (메인 웹뷰)
+    window.location.href = target;
+    return;
   }
+
+  if (mode === "browser") {
+    // 3. 인앱 브라우저 창 (Capacitor Browser)
+    const opened = await openInCapacitorBrowser(target);
+    if (!opened) {
+      window.open(target, "_blank");
+    }
+    return;
+  }
+
+  // 1. 기본값: 앱 내부 탭 (iframe)
+  tabObj.iframe.src = target;
 }
 
 function getActiveTab() {
@@ -451,7 +468,7 @@ function renderWebHistory(filterText = "") {
       li.addEventListener("click", () => {
         const modal = document.getElementById("history-modal");
         if (modal) modal.classList.add("hidden");
-        createTab(item.url);
+        createTab(item.url, { autoNavigate: true });
       });
       ul.appendChild(li);
     });
@@ -501,7 +518,7 @@ function initEvents() {
     }
 
     if (e.target.closest("#btn-new-tab")) {
-      createTab("https://www.google.com", { openExternal: false });
+      createTab("https://www.google.com", { autoNavigate: false });
       return;
     }
 
@@ -588,6 +605,7 @@ function initEvents() {
     }
 
     if (e.target.closest("#btn-settings")) {
+      const setOpenMode = document.getElementById("set-open-mode");
       const setEngine = document.getElementById("set-engine");
       const setTheme = document.getElementById("set-theme");
       const setAdblock = document.getElementById("set-adblock");
@@ -598,6 +616,7 @@ function initEvents() {
       const adStats = document.getElementById("adblock-stats");
       const modal = document.getElementById("settings-modal");
 
+      if (setOpenMode) setOpenMode.value = state.settings.openMode || "iframe";
       if (setEngine) setEngine.value = state.settings.engine;
       if (setTheme) setTheme.value = state.settings.theme;
       if (setAdblock) setAdblock.value = String(state.settings.adblock);
@@ -625,6 +644,7 @@ function initEvents() {
     }
 
     if (e.target.closest("#btn-save-settings")) {
+      const setOpenMode = document.getElementById("set-open-mode");
       const setEngine = document.getElementById("set-engine");
       const setTheme = document.getElementById("set-theme");
       const setAdblock = document.getElementById("set-adblock");
@@ -634,6 +654,7 @@ function initEvents() {
       const modal = document.getElementById("settings-modal");
 
       state.settings = {
+        openMode: setOpenMode ? setOpenMode.value : (state.settings.openMode || "iframe"),
         engine: setEngine ? setEngine.value : state.settings.engine,
         theme: setTheme ? setTheme.value : state.settings.theme,
         adblock: setAdblock ? setAdblock.value === "true" : state.settings.adblock,
